@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>नाक — श्वासाचा अवयव 👃</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky1:#fff0fc; --sky2:#ffe8f8;
+  --cr:22px;
+  --tab-active-bg:linear-gradient(135deg,#ff6b9d,#c44dff);
+  --tab-active-shadow:rgba(196,77,255,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans Devanagari','Baloo 2',sans-serif;background:linear-gradient(160deg,#fff0fc 0%,#e8fff0 50%,#e8f4ff 100%);min-height:100vh;overflow-x:hidden;}
+
+/* ===== HEADER ===== */
+.hdr{background:linear-gradient(135deg,#ff6b9d 0%,#c44dff 45%,#4facfe 100%);padding:20px 20px 16px;text-align:center;position:relative;overflow:hidden;box-shadow:0 6px 28px rgba(196,77,255,.45);}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(255,255,255,.2) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(255,255,255,.12) 0%,transparent 50%),repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(255,255,255,.04) 30px,rgba(255,255,255,.04) 60px);}
+.hdr-nose{font-size:clamp(52px,13vw,78px);line-height:1;display:block;animation:noseBob 2.5s ease-in-out infinite;position:relative;filter:drop-shadow(0 4px 12px rgba(0,0,0,.2));}
+@keyframes noseBob{0%,100%{transform:translateY(0) scale(1) rotate(-3deg)}50%{transform:translateY(-8px) scale(1.1) rotate(3deg)}}
+.hdr h1{font-size:clamp(22px,5.5vw,36px);font-weight:900;color:white;text-shadow:0 3px 14px rgba(0,0,0,.3);position:relative;margin-top:6px;letter-spacing:.5px;}
+.hdr p{color:rgba(255,255,255,.95);font-size:clamp(12px,2.5vw,16px);margin-top:5px;position:relative;font-weight:800;}
+.air-row{display:flex;justify-content:center;gap:10px;margin-top:8px;position:relative;}
+.air-puff{font-size:22px;animation:puffFloat 2s ease-in-out infinite;}
+.air-puff:nth-child(2){animation-delay:.4s;}
+.air-puff:nth-child(3){animation-delay:.8s;}
+@keyframes puffFloat{0%,100%{transform:translateX(0) scale(1);opacity:.8}50%{transform:translateX(10px) scale(1.2);opacity:1}}
+
+/* ===== TABS ===== */
+.tabs{display:flex;gap:0;padding:12px 10px 0;overflow-x:auto;background:white;scrollbar-width:none;border-bottom:4px solid #ffd6f0;}
+.tabs::-webkit-scrollbar{display:none;}
+.tb{flex-shrink:0;padding:9px 14px;border:none;background:#fff0fc;border-radius:14px 14px 0 0;font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(11px,2.2vw,14px);font-weight:800;cursor:pointer;transition:all .25s;color:#a04080;margin-right:3px;white-space:nowrap;}
+.tb.active{background:linear-gradient(135deg,#ff6b9d,#c44dff);color:white;transform:translateY(-3px);box-shadow:0 5px 16px rgba(196,77,255,.45);}
+.tb:hover:not(.active){background:#ffd6f0;transform:translateY(-1px);}
+
+/* ===== PANELS ===== */
+.panel{display:none;animation:fadeUp .4s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== CREATURE SCENE SHARED ===== */
+.scene{padding:20px 14px;max-width:700px;margin:0 auto;}
+.scene-sky{border-radius:28px;padding:28px 20px;position:relative;overflow:hidden;margin-bottom:16px;box-shadow:0 10px 36px rgba(0,0,0,.14);min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.creature-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;}
+.creature-em{font-size:clamp(84px,19vw,116px);line-height:1;display:block;transition:transform .1s;filter:drop-shadow(0 6px 16px rgba(0,0,0,.18));}
+.organ-badge{position:absolute;background:white;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.22);border:3px solid white;animation:orgPulse 1.8s ease-in-out infinite;}
+@keyframes orgPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.creature-name{font-size:clamp(24px,5.5vw,32px);font-weight:900;color:white;text-shadow:0 3px 12px rgba(0,0,0,.35);}
+.organ-name{font-size:clamp(15px,3vw,19px);font-weight:800;color:rgba(255,255,255,.98);background:rgba(255,255,255,.25);padding:5px 18px;border-radius:20px;margin-top:6px;backdrop-filter:blur(4px);}
+.particle-canvas{position:absolute;inset:0;pointer-events:none;}
+.breath-lbl{font-size:clamp(16px,3.5vw,20px);font-weight:900;color:white;background:rgba(0,0,0,.22);padding:7px 22px;border-radius:30px;margin-top:12px;letter-spacing:1px;min-width:150px;text-align:center;backdrop-filter:blur(4px);}
+
+/* ===== FACT CARDS ===== */
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin-bottom:14px;}
+.fact-card{background:white;border-radius:20px;padding:14px 14px;box-shadow:0 5px 16px rgba(0,0,0,.08);display:flex;gap:10px;align-items:flex-start;border-left:4px solid #ffd6f0;transition:transform .2s;}
+.fact-card:hover{transform:translateY(-3px);}
+.fact-em{font-size:30px;flex-shrink:0;}
+.fact-txt{font-size:clamp(12px,2.5vw,14px);font-weight:700;color:#334;line-height:1.5;}
+.fact-title{font-size:clamp(13px,2.8vw,15px);font-weight:900;color:#7c3aed;margin-bottom:3px;}
+.funfact{background:linear-gradient(135deg,#fff8dc,#fff3e0);border-radius:20px;padding:14px 18px;border-left:5px solid #ff9f43;display:flex;gap:12px;align-items:center;box-shadow:0 4px 14px rgba(255,159,67,.2);}
+.funfact-txt{font-size:clamp(12px,2.5vw,14px);font-weight:700;color:#8b4000;line-height:1.5;}
+
+/* ===== HOW IT WORKS ===== */
+.how-box{background:white;border-radius:22px;padding:16px 16px;box-shadow:0 5px 16px rgba(0,0,0,.08);margin-bottom:14px;border-top:4px solid #c44dff;}
+.how-title{font-size:clamp(14px,3vw,17px);font-weight:900;color:#7c3aed;margin-bottom:12px;}
+.how-steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.step{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:62px;background:#fff8ff;padding:8px 6px;border-radius:14px;border:2px solid #e8d0ff;}
+.step-em{font-size:clamp(24px,5vw,32px);}
+.step-txt{font-size:clamp(10px,2vw,12px);font-weight:800;color:#4a1c8a;text-align:center;}
+.step-arrow{font-size:20px;color:#c44dff;align-self:center;margin:0 1px;font-weight:900;}
+
+/* ===== BREATHING EXERCISE ===== */
+.ex-wrap{padding:20px 14px;max-width:500px;margin:0 auto;text-align:center;}
+.ex-title{font-size:clamp(22px,5vw,30px);font-weight:900;background:linear-gradient(135deg,#ff6b9d,#c44dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.ex-sub{font-size:clamp(13px,2.8vw,16px);font-weight:800;color:#888;margin-bottom:20px;}
+.ex-circle-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.ex-ring{position:absolute;border-radius:50%;border:4px solid rgba(196,77,255,.2);animation:ringPulse 3s ease-in-out infinite;}
+.ex-ring:nth-child(2){width:110%;height:110%;animation-delay:.5s;}
+.ex-ring:nth-child(3){width:125%;height:125%;animation-delay:1s;border-color:rgba(196,77,255,.1);}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.04);opacity:1}}
+.ex-circle{width:clamp(190px,48vw,230px);height:clamp(190px,48vw,230px);border-radius:50%;background:linear-gradient(135deg,#f0e8ff,#e0d0ff);border:6px solid #c44dff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1s ease-in-out,background 1s ease-in-out,border-color 1s ease-in-out,box-shadow 1s ease-in-out;box-shadow:0 8px 32px rgba(196,77,255,.3);position:relative;}
+.ex-circle.inhale{transform:scale(1.25);background:linear-gradient(135deg,#d4fce8,#b8fcd8);border-color:#2ECC71;box-shadow:0 14px 44px rgba(46,204,113,.45);}
+.ex-circle.exhale{transform:scale(.80);background:linear-gradient(135deg,#ffe8f0,#ffd0e8);border-color:#ff6b9d;box-shadow:0 6px 20px rgba(255,107,157,.3);}
+.ex-circle.hold{background:linear-gradient(135deg,#fff8dc,#ffe8a0);border-color:#f7c948;box-shadow:0 10px 36px rgba(247,201,72,.35);}
+.ex-lbl{font-size:clamp(18px,4.5vw,26px);font-weight:900;color:#3c1a6e;}
+.ex-count{font-size:clamp(48px,11vw,68px);font-weight:900;color:#c44dff;line-height:1;}
+.ex-nose{font-size:clamp(28px,6vw,42px);margin-top:2px;}
+.ex-instruction{font-size:clamp(14px,3vw,18px);font-weight:800;color:#4a1c8a;background:white;padding:14px 22px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:16px;min-height:52px;display:flex;align-items:center;justify-content:center;border:2px solid #e8d0ff;}
+.ex-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.pbtn{padding:14px 28px;border:none;border-radius:50px;background:linear-gradient(135deg,#ff6b9d,#c44dff);color:white;font-size:clamp(14px,3vw,17px);font-weight:900;font-family:'Noto Sans Devanagari',sans-serif;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(196,77,255,.4);}
+.pbtn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(196,77,255,.5);}
+.sbtn{padding:14px 28px;border:none;border-radius:50px;background:linear-gradient(135deg,#ff9f43,#ff6348);color:white;font-size:clamp(14px,3vw,17px);font-weight:900;font-family:'Noto Sans Devanagari',sans-serif;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(255,99,72,.35);}
+.sbtn:hover{transform:translateY(-3px);}
+.ex-score{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+.ex-sc{background:white;padding:6px 16px;border-radius:26px;font-weight:800;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.08);border:2px solid #ffd6f0;}
+
+/* ===== QUIZ ===== */
+.quiz-wrap{padding:20px 14px;max-width:580px;margin:0 auto;text-align:center;}
+.q-prog{display:flex;gap:6px;justify-content:center;margin-bottom:14px;}
+.qdot{width:14px;height:14px;border-radius:50%;background:#f0d6ff;transition:all .3s;}
+.qdot.done{background:linear-gradient(135deg,#43e97b,#38f9d7);}
+.qdot.cur{background:linear-gradient(135deg,#ff6b9d,#c44dff);transform:scale(1.4);}
+.q-card{background:white;border-radius:28px;padding:28px 18px;box-shadow:0 10px 32px rgba(0,0,0,.1);margin-bottom:14px;border-top:6px solid #ff6b9d;position:relative;overflow:hidden;}
+.q-card::after{content:'✨';position:absolute;top:12px;right:16px;font-size:20px;opacity:.4;}
+.q-txt{font-size:clamp(16px,3.5vw,21px);font-weight:900;color:#3c1a6e;margin-bottom:14px;}
+.q-em{font-size:clamp(64px,15vw,90px);margin:8px 0;line-height:1;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.12));}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.qopt{padding:18px 10px;border:none;border-radius:20px;font-size:clamp(30px,8vw,42px);cursor:pointer;transition:all .22s;background:linear-gradient(135deg,#fff8ff,#fef0ff);border:3px solid #e8d0ff;box-shadow:0 5px 14px rgba(0,0,0,.07);}
+.qopt:hover{transform:translateY(-5px) scale(1.06);border-color:#c44dff;box-shadow:0 10px 24px rgba(196,77,255,.25);}
+.qopt.correct{background:linear-gradient(135deg,#d4fce8,#b8fcd8);border-color:#2ECC71;box-shadow:0 8px 24px rgba(46,204,113,.35);animation:correctBounce .6s cubic-bezier(.34,1.56,.64,1);}
+.qopt.wrong{background:linear-gradient(135deg,#ffe0e8,#ffd0dc);border-color:#ff6b9d;animation:shake .4s;}
+@keyframes correctBounce{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+.qopt-label{display:block;font-size:clamp(11px,2.2vw,13px);font-weight:900;color:#4a1c8a;margin-top:5px;}
+.qfb{font-size:clamp(14px,3vw,19px);font-weight:900;padding:12px 16px;border-radius:16px;margin:10px 0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.qfb-ok{background:linear-gradient(135deg,#d4fce8,#c0f8e0);color:#1a6a4a;border:2px solid #43e97b;}
+.qfb-err{background:linear-gradient(135deg,#ffe0e8,#ffd0dc);color:#c0392b;border:2px solid #ff6b9d;}
+.q-result{display:none;padding:28px 16px;text-align:center;}
+.q-result.show{display:block;animation:fadeUp .5s ease;}
+.q-res-em{font-size:84px;animation:rBounce 1s ease infinite;}
+@keyframes rBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-16px) scale(1.05)}}
+.q-res-sc{font-size:48px;font-weight:900;background:linear-gradient(135deg,#ff6b9d,#c44dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* ===== CONFETTI ===== */
+.cfp{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:9999;animation:cfFall linear forwards;}
+@keyframes cfFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.cel-ov{position:fixed;inset:0;pointer-events:none;z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;}
+.cel-ov.show{opacity:1;}
+.cel-bub{background:linear-gradient(135deg,#ff6b9d,#c44dff);color:white;font-size:clamp(18px,4vw,28px);font-weight:900;padding:18px 34px;border-radius:28px;box-shadow:0 20px 60px rgba(196,77,255,.5);animation:celIn .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes celIn{from{transform:scale(0) rotate(-10deg)}to{transform:scale(1) rotate(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+/* ===== SCORE BAR ===== */
+.sbar{background:white;padding:9px 16px;display:flex;justify-content:center;gap:10px;border-bottom:3px solid #ffd6f0;flex-wrap:wrap;}
+.sitem{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:26px;font-weight:800;font-size:13px;white-space:nowrap;}
+.si-b{background:linear-gradient(135deg,#ff6b9d,#c44dff);color:white;box-shadow:0 3px 10px rgba(196,77,255,.35);}
+.si-g{background:linear-gradient(135deg,#43e97b,#38f9d7);color:#0a5c30;box-shadow:0 3px 10px rgba(67,233,123,.3);}
+.si-o{background:linear-gradient(135deg,#ff9f43,#ffd200);color:#5c2d00;box-shadow:0 3px 10px rgba(255,159,67,.3);}
+
+@media(max-width:480px){
+  .facts-grid{grid-template-columns:1fr;}
+  .q-opts{grid-template-columns:1fr 1fr;}
+  .how-steps{gap:5px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <span class="hdr-nose">👃</span>
+  <h1>नाक — श्वासाचा अवयव</h1>
+  <p>श्वास कसा घेतात? चला जाणून घेऊया!</p>
+  <div class="air-row">
+    <span class="air-puff">💨</span>
+    <span class="air-puff">🌬️</span>
+    <span class="air-puff">💨</span>
+    <span class="air-puff">✨</span>
+  </div>
+</div>
+
+<!-- SCORE BAR -->
+<div class="sbar">
+  <div class="sitem si-b">⭐ गुण: <span id="totalScore">0</span></div>
+  <div class="sitem si-g">🫁 श्वास: <span id="breathCount">0</span></div>
+  <div class="sitem si-o">🏅 पातळी: <span id="levelTxt">सुरुवात</span></div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tb active" onclick="showTab('human',this)">👤 माणूस</button>
+  <button class="tb" onclick="showTab('tree',this)">🌳 झाड</button>
+  <button class="tb" onclick="showTab('bird',this)">🐦 पक्षी</button>
+  <button class="tb" onclick="showTab('elephant',this)">🐘 हत्ती</button>
+  <button class="tb" onclick="showTab('bee',this)">🐝 मधमाशी</button>
+  <button class="tb" onclick="showTab('fish',this)">🐟 मासा</button>
+  <button class="tb" onclick="showTab('frog',this)">🐸 बेडूक</button>
+  <button class="tb" onclick="showTab('exercise',this)">🧘 श्वास व्यायाम</button>
+  <button class="tb" onclick="showTab('quiz',this)">🎯 चाचणी</button>
+</div>
+
+<!-- ============ PANEL: HUMAN ============ -->
+<div id="panel-human" class="panel active">
+<div class="scene">
+  <div class="scene-sky" style="background:linear-gradient(160deg,#87CEEB,#a8d8f0,#c8eeff);">
+    <canvas class="particle-canvas" id="cv-human"></canvas>
+    <div class="creature-wrap" id="cw-human">
+      <span class="creature-em" id="em-human">🧑</span>
+      <div class="organ-badge" style="top:-8px;right:-10px;background:#fff3e0;border-color:#f7971e;">👃</div>
+    </div>
+    <div class="creature-name">माणूस</div>
+    <div class="organ-name">👃 नाक → 🫁 फुप्फुसे</div>
+    <div class="breath-lbl" id="lbl-human">श्वास घेतो...</div>
+  </div>
+
+  <div class="how-box">
+    <div class="how-title">🔄 माणूस श्वास कसा घेतो?</div>
+    <div class="how-steps">
+      <div class="step"><span class="step-em">🌬️</span><span class="step-txt">हवा येते</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">👃</span><span class="step-txt">नाकातून आत</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🫁</span><span class="step-txt">फुप्फुसे फुगतात</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">❤️</span><span class="step-txt">रक्तात ऑक्सिजन</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">💨</span><span class="step-txt">CO₂ बाहेर</span></div>
+    </div>
+  </div>
+
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-em">⏱️</span><div><div class="fact-title">किती वेळा?</div><div class="fact-txt">आपण एका मिनिटात १२-१८ वेळा श्वास घेतो!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🧹</span><div><div class="fact-title">नाकाचे काम</div><div class="fact-txt">नाकातील केस धुळीला अडवतात, हवा स्वच्छ होते!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🔥</span><div><div class="fact-title">उष्णता</div><div class="fact-txt">नाक हवा उबदार करून फुप्फुसांपर्यंत पोहोचवते!</div></div></div>
+    <div class="fact-card"><span class="fact-em">💧</span><div><div class="fact-title">ओलसरपणा</div><div class="fact-txt">नाक हवेत ओलसरपणा टाकते जेणेकरून घसा कोरडा होत नाही!</div></div></div>
+  </div>
+  <div class="funfact">
+    <span style="font-size:30px">🤔</span>
+    <div class="funfact-txt">मजेशीर गोष्ट: आपण एका दिवसात सुमारे २०,००० वेळा श्वास घेतो! 🌬️</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: TREE ============ -->
+<div id="panel-tree" class="panel">
+<div class="scene">
+  <div class="scene-sky" style="background:linear-gradient(160deg,#a8f0a0,#c8ffc0,#e8ffe0);">
+    <canvas class="particle-canvas" id="cv-tree"></canvas>
+    <div class="creature-wrap" id="cw-tree">
+      <span class="creature-em" id="em-tree">🌳</span>
+      <div class="organ-badge" style="top:10px;left:-14px;background:#f0fff0;border-color:#2ECC71;">🍃</div>
+    </div>
+    <div class="creature-name" style="color:#1a5c1a;">झाड / वनस्पती</div>
+    <div class="organ-name" style="background:rgba(30,120,30,.2);color:#1a5c1a;">🍃 पाने (रंध्रे / Stomata)</div>
+    <div class="breath-lbl" id="lbl-tree" style="background:rgba(30,120,30,.25);">श्वास घेतो...</div>
+  </div>
+
+  <div class="how-box">
+    <div class="how-title" style="color:#2ECC71;">🔄 झाड श्वास कसे घेते?</div>
+    <div class="how-steps">
+      <div class="step"><span class="step-em">☀️</span><span class="step-txt">सूर्यप्रकाश</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🍃</span><span class="step-txt">पानातील छिद्रे उघडतात</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">☁️</span><span class="step-txt">CO₂ आत</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">💧</span><span class="step-txt">पाणी + CO₂</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">✨</span><span class="step-txt">O₂ बाहेर!</span></div>
+    </div>
+  </div>
+
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-em">🔬</span><div><div class="fact-title">रंध्रे (Stomata)</div><div class="fact-txt">पानाच्या खालच्या बाजूला असंख्य लहान छिद्रे असतात — ती नाकाचे काम करतात!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🌞</span><div><div class="fact-title">दिवसा vs रात्री</div><div class="fact-txt">दिवसा झाडे CO₂ घेऊन O₂ सोडतात. रात्री O₂ घेतात, CO₂ सोडतात!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🎁</span><div><div class="fact-title">आपले मित्र</div><div class="fact-txt">झाडे आपल्यासाठी ताजी ऑक्सिजन बनवतात — आपण जगतो त्यामुळे!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🌧️</span><div><div class="fact-title">पाणी बाहेर</div><div class="fact-txt">झाडे श्वासासोबत पाण्याची वाफ देखील बाहेर सोडतात!</div></div></div>
+  </div>
+  <div class="funfact">
+    <span style="font-size:30px">🌿</span>
+    <div class="funfact-txt">एक मोठे झाड एका वर्षात जवळपास ४ माणसांना लागणारी ऑक्सिजन तयार करते! 🧑🧑🧑🧑</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: BIRD ============ -->
+<div id="panel-bird" class="panel">
+<div class="scene">
+  <div class="scene-sky" style="background:linear-gradient(160deg,#ffe082,#ffcc44,#ffe8a0);">
+    <canvas class="particle-canvas" id="cv-bird"></canvas>
+    <div class="creature-wrap" id="cw-bird">
+      <span class="creature-em" id="em-bird">🦅</span>
+      <div class="organ-badge" style="top:5px;right:-12px;background:#fff9e0;border-color:#f7b731;">🟡</div>
+    </div>
+    <div class="creature-name" style="color:#5c3800;">पक्षी</div>
+    <div class="organ-name" style="background:rgba(120,80,0,.2);color:#5c3800;">🟡 चोचीजवळील नाकपुड्या</div>
+    <div class="breath-lbl" id="lbl-bird" style="background:rgba(120,80,0,.2);color:#5c3800;">श्वास घेतो...</div>
+  </div>
+
+  <div class="how-box">
+    <div class="how-title" style="color:#e6a000;">🔄 पक्षी श्वास कसा घेतो?</div>
+    <div class="how-steps">
+      <div class="step"><span class="step-em">🌬️</span><span class="step-txt">हवा येते</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🟡</span><span class="step-txt">चोचीजवळ छिद्रे</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🫁</span><span class="step-txt">फुप्फुसात</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🪺</span><span class="step-txt">हवेच्या थैल्या</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">💨</span><span class="step-txt">CO₂ बाहेर</span></div>
+    </div>
+  </div>
+
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-em">🟡</span><div><div class="fact-title">नाकपुड्या</div><div class="fact-txt">पक्ष्यांच्या चोचीच्या वरच्या भागात दोन छोटी छिद्रे असतात — त्यातून श्वास घेतात!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🪺</span><div><div class="fact-title">हवेच्या थैल्या</div><div class="fact-txt">पक्ष्यांमध्ये खास हवेच्या थैल्या (air sacs) असतात जे उड्डाणासाठी मदत करतात!</div></div></div>
+    <div class="fact-card"><span class="fact-em">✈️</span><div><div class="fact-title">उड्डाणात</div><div class="fact-txt">उडताना पक्ष्यांना जास्त ऑक्सिजन लागतो, म्हणून श्वास खूप जलद होतो!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🎵</span><div><div class="fact-title">गाणे</div><div class="fact-txt">पक्षी श्वासाच्या मदतीनेच सुंदर आवाज काढतात!</div></div></div>
+  </div>
+  <div class="funfact">
+    <span style="font-size:30px">🦅</span>
+    <div class="funfact-txt">पक्ष्यांची श्वसन पद्धती माणसापेक्षा ९०% अधिक कार्यक्षम असते — म्हणून ते इतक्या उंच उडू शकतात! 🏔️</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: ELEPHANT ============ -->
+<div id="panel-elephant" class="panel">
+<div class="scene">
+  <div class="scene-sky" style="background:linear-gradient(160deg,#d4a8ff,#b87aff,#c8a0ff);">
+    <canvas class="particle-canvas" id="cv-elephant"></canvas>
+    <div class="creature-wrap" id="cw-elephant">
+      <span class="creature-em" id="em-elephant">🐘</span>
+      <div class="organ-badge" style="bottom:-8px;right:-10px;background:#f0e8ff;border-color:#9b59b6;">🌀</div>
+    </div>
+    <div class="creature-name" style="color:#3c1a6e;">हत्ती</div>
+    <div class="organ-name" style="background:rgba(80,40,120,.2);color:#3c1a6e;">🌀 सोंड (नाक + हात!)</div>
+    <div class="breath-lbl" id="lbl-elephant" style="background:rgba(80,40,120,.25);color:#3c1a6e;">श्वास घेतो...</div>
+  </div>
+
+  <div class="how-box">
+    <div class="how-title" style="color:#9b59b6;">🔄 हत्ती श्वास कसा घेतो?</div>
+    <div class="how-steps">
+      <div class="step"><span class="step-em">🌬️</span><span class="step-txt">हवा येते</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🌀</span><span class="step-txt">सोंडेतून आत</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🫁</span><span class="step-txt">मोठाली फुप्फुसे</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">💪</span><span class="step-txt">शरीराला ऊर्जा</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">💨</span><span class="step-txt">सोंडेतून बाहेर</span></div>
+    </div>
+  </div>
+
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-em">🌀</span><div><div class="fact-title">सोंड = नाक!</div><div class="fact-txt">हत्तीची सोंड म्हणजेच त्याचे वाढलेले नाक आहे! त्यातून श्वास घेतो.</div></div></div>
+    <div class="fact-card"><span class="fact-em">💪</span><div><div class="fact-title">सोंडेची ताकद</div><div class="fact-txt">सोंडेत ४०,००० पेक्षा जास्त स्नायू असतात! श्वासासोबत पाणी शिंपडते!</div></div></div>
+    <div class="fact-card"><span class="fact-em">💧</span><div><div class="fact-title">पाणी पिणे</div><div class="fact-txt">हत्ती सोंडेत ८-१० लिटर पाणी भरून पितो — एकाच वेळी!</div></div></div>
+    <div class="fact-card"><span class="fact-em">👃</span><div><div class="fact-title">वास</div><div class="fact-txt">हत्तीची वास घेण्याची शक्ती कुत्र्यापेक्षाही जास्त असते!</div></div></div>
+  </div>
+  <div class="funfact">
+    <span style="font-size:30px">🐘</span>
+    <div class="funfact-txt">हत्ती सोंडेत ३०,००० स्नायूंसह ४ किलोमीटर दूरचा वास घेऊ शकतो! 👃</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: BEE ============ -->
+<div id="panel-bee" class="panel">
+<div class="scene">
+  <div class="scene-sky" style="background:linear-gradient(160deg,#fff8c0,#ffee80,#fff5d0);">
+    <canvas class="particle-canvas" id="cv-bee"></canvas>
+    <div class="creature-wrap" id="cw-bee">
+      <span class="creature-em" id="em-bee">🐝</span>
+      <div class="organ-badge" style="top:0;right:-14px;background:#fffbe0;border-color:#f7c948;">🔵</div>
+    </div>
+    <div class="creature-name" style="color:#5c4000;">मधमाशी</div>
+    <div class="organ-name" style="background:rgba(120,100,0,.2);color:#5c4000;">🔵 श्वासनलिका (Spiracles)</div>
+    <div class="breath-lbl" id="lbl-bee" style="background:rgba(120,100,0,.2);color:#5c4000;">श्वास घेतो...</div>
+  </div>
+
+  <div class="how-box">
+    <div class="how-title" style="color:#e6a000;">🔄 मधमाशी श्वास कशी घेते?</div>
+    <div class="how-steps">
+      <div class="step"><span class="step-em">🌬️</span><span class="step-txt">हवा येते</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🔵</span><span class="step-txt">शरीरावरील छिद्रे</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">〰️</span><span class="step-txt">नळ्यांमधून</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🔬</span><span class="step-txt">थेट पेशींना</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">💨</span><span class="step-txt">बाहेर</span></div>
+    </div>
+  </div>
+
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-em">🔵</span><div><div class="fact-title">श्वासनलिका</div><div class="fact-txt">मधमाशीला नाक नसते! शरीराच्या बाजूंना छोटी छिद्रे (spiracles) असतात.</div></div></div>
+    <div class="fact-card"><span class="fact-em">〰️</span><div><div class="fact-title">थेट पोहोच</div><div class="fact-txt">ऑक्सिजन नळ्यांमधून थेट प्रत्येक पेशीपर्यंत पोहोचतो — रक्ताशिवाय!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🏃</span><div><div class="fact-title">उड्डाणात</div><div class="fact-txt">उडताना मधमाशी पोट आत-बाहेर करते — यामुळे हवा आत जाते!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🌸</span><div><div class="fact-title">फुलांचा वास</div><div class="fact-txt">मधमाशी श्वासाद्वारे फुलांचा वास घेऊन त्यांना शोधते!</div></div></div>
+  </div>
+  <div class="funfact">
+    <span style="font-size:30px">🐝</span>
+    <div class="funfact-txt">मधमाशी कीटक असल्यामुळे तिला फुप्फुसे नसतात! संपूर्ण शरीरावरून श्वास घेते! 🤯</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: FISH ============ -->
+<div id="panel-fish" class="panel">
+<div class="scene">
+  <div class="scene-sky" style="background:linear-gradient(160deg,#006994,#0099cc,#33bbee);">
+    <canvas class="particle-canvas" id="cv-fish"></canvas>
+    <div class="creature-wrap" id="cw-fish">
+      <span class="creature-em" id="em-fish">🐟</span>
+      <div class="organ-badge" style="top:8px;left:-14px;background:#e0f8ff;border-color:#0099cc;">🫧</div>
+    </div>
+    <div class="creature-name">मासा</div>
+    <div class="organ-name">🫧 कल्ले (Gills)</div>
+    <div class="breath-lbl" id="lbl-fish">श्वास घेतो...</div>
+  </div>
+
+  <div class="how-box">
+    <div class="how-title" style="color:#0099cc;">🔄 मासा श्वास कसा घेतो?</div>
+    <div class="how-steps">
+      <div class="step"><span class="step-em">💧</span><span class="step-txt">पाणी आत</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">👄</span><span class="step-txt">तोंडातून</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🫧</span><span class="step-txt">कल्ल्यांवर</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">⚗️</span><span class="step-txt">O₂ वेगळा होतो</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🩸</span><span class="step-txt">रक्तात मिसळतो</span></div>
+    </div>
+  </div>
+
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-em">🫧</span><div><div class="fact-title">कल्ले</div><div class="fact-txt">माशाला नाक नसते! कल्ले हे माशाचे श्वसनाचे अवयव आहेत.</div></div></div>
+    <div class="fact-card"><span class="fact-em">💧</span><div><div class="fact-title">पाण्यातील O₂</div><div class="fact-txt">पाण्यातही विरघळलेला ऑक्सिजन असतो — मासा तोच श्वासाने घेतो!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🚪</span><div><div class="fact-title">कल्ले उघडतात</div><div class="fact-txt">मासा तोंड उघडतो → पाणी आत → कल्ले उघडतात → पाणी बाहेर!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🏊</span><div><div class="fact-title">सतत</div><div class="fact-txt">मासे सतत तोंड उघड-बंद करत असतात — हाच त्यांचा श्वास!</div></div></div>
+  </div>
+  <div class="funfact">
+    <span style="font-size:30px">🐠</span>
+    <div class="funfact-txt">मासा पाण्याबाहेर काढला तर श्वास घेऊ शकत नाही — कारण कल्ल्यांना ओलसरपणा लागतो! 💧</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: FROG ============ -->
+<div id="panel-frog" class="panel">
+<div class="scene">
+  <div class="scene-sky" style="background:linear-gradient(160deg,#43e97b 0%,#38f9d7 50%,#a8ffc0 100%);">
+    <canvas class="particle-canvas" id="cv-frog"></canvas>
+    <!-- floating lily pad emoji deco -->
+    <div style="position:absolute;top:14px;left:14px;font-size:32px;opacity:.5;animation:leafSway 3s ease-in-out infinite;">🪷</div>
+    <div style="position:absolute;top:14px;right:14px;font-size:28px;opacity:.4;animation:leafSway 3s ease-in-out infinite .8s;">🌿</div>
+    <div style="position:absolute;bottom:14px;left:20px;font-size:24px;opacity:.4;animation:leafSway 2.5s ease-in-out infinite .4s;">💧</div>
+    <div style="position:absolute;bottom:14px;right:20px;font-size:26px;opacity:.45;animation:leafSway 3.5s ease-in-out infinite 1s;">🍃</div>
+    <div class="creature-wrap" id="cw-frog">
+      <span class="creature-em" id="em-frog">🐸</span>
+      <div class="organ-badge" style="top:-8px;right:-12px;background:#e8fff0;border-color:#2ECC71;">🩹</div>
+    </div>
+    <div class="creature-name" style="color:#0a4020;text-shadow:0 2px 8px rgba(255,255,255,.5);">बेडूक</div>
+    <div class="organ-name" style="background:rgba(10,80,40,.25);color:#0a4020;">🩹 त्वचा + 🫁 फुप्फुसे</div>
+    <div class="breath-lbl" id="lbl-frog" style="background:rgba(10,80,40,.3);color:#0a4020;">श्वास घेतो...</div>
+  </div>
+
+  <div class="how-box">
+    <div class="how-title" style="color:#16a34a;">🔄 बेडूक श्वास कसा घेतो?</div>
+    <div class="how-steps">
+      <div class="step"><span class="step-em">💧</span><span class="step-txt">पाण्यात</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🩹</span><span class="step-txt">ओल्या त्वचेतून O₂</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">🏞️</span><span class="step-txt">जमिनीवर</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">👃</span><span class="step-txt">नाकातून + फुप्फुसांत</span></div>
+      <span class="step-arrow">→</span>
+      <div class="step"><span class="step-em">💪</span><span class="step-txt">ऊर्जा मिळते</span></div>
+    </div>
+  </div>
+
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-em">🩹</span><div><div class="fact-title">त्वचेतून श्वास!</div><div class="fact-txt">बेडूक पाण्यात असताना संपूर्ण त्वचेतून ऑक्सिजन शोषतो — नाकाशिवाय!</div></div></div>
+    <div class="fact-card"><span class="fact-em">🏞️</span><div><div class="fact-title">दुहेरी श्वसन</div><div class="fact-txt">जमिनीवर आल्यावर बेडूक नाक व फुप्फुसांनी श्वास घेतो — दोन्ही पद्धती!</div></div></div>
+    <div class="fact-card"><span class="fact-em">❄️</span><div><div class="fact-title">हिवाळ्यात</div><div class="fact-txt">थंडीत बेडूक चिखलात गाडला जातो आणि फक्त त्वचेतून श्वास घेतो!</div></div></div>
+    <div class="fact-card"><span class="fact-em">💧</span><div><div class="fact-title">ओले राहणे जरुरी</div><div class="fact-txt">त्वचा कोरडी झाली तर बेडूक श्वास घेऊ शकत नाही — म्हणून तो नेहमी ओला राहतो!</div></div></div>
+  </div>
+  <div class="funfact">
+    <span style="font-size:32px">🐸</span>
+    <div class="funfact-txt">बेडूक हा जगातील एकमेव प्राणी आहे जो त्वचा, नाक आणि तोंड — तिन्ही मार्गांनी श्वास घेऊ शकतो! 🤩</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: BREATHING EXERCISE ============ -->
+<div id="panel-exercise" class="panel">
+<div class="ex-wrap">
+  <div class="ex-title">🧘 श्वास व्यायाम</div>
+  <div class="ex-sub">नाकाने श्वास घेऊया! 👃</div>
+  <div class="ex-score">
+    <div class="ex-sc">🌬️ श्वास: <span id="exCycles">0</span></div>
+    <div class="ex-sc">⭐ गुण: <span id="exPoints">0</span></div>
+  </div>
+  <div class="ex-circle-wrap">
+    <div class="ex-ring"></div>
+    <div class="ex-ring"></div>
+    <div class="ex-circle" id="exCircle">
+      <div class="ex-lbl" id="exLbl">तयार? 🤗</div>
+      <div class="ex-count" id="exCount">👃</div>
+      <div class="ex-nose" id="exNose">▶️</div>
+    </div>
+  </div>
+  <div class="ex-instruction" id="exInstruction">खाली दिलेल्या बटणावर क्लिक करा आणि श्वास घेण्याचा सराव करा!</div>
+  <div class="ex-btns">
+    <button class="pbtn" id="exStartBtn" onclick="startExercise()">▶️ सुरू करा</button>
+    <button class="sbtn" id="exStopBtn" onclick="stopExercise()" style="display:none">⏹️ थांबा</button>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: QUIZ ============ -->
+<div id="panel-quiz" class="panel">
+<div class="quiz-wrap">
+  <div class="q-prog" id="qProg"></div>
+  <div id="qMain">
+    <div class="q-card">
+      <div class="q-txt" id="qTxt"></div>
+      <span class="q-em" id="qEm"></span>
+      <div class="q-opts" id="qOpts"></div>
+    </div>
+    <div class="qfb" id="qFB"></div>
+  </div>
+  <div class="q-result" id="qResult">
+    <div class="q-res-em" id="qResEm">🏆</div>
+    <div style="font-size:22px;font-weight:900;color:#1a3c5e;margin:12px 0">शाब्बास!</div>
+    <div class="q-res-sc" id="qResSc"></div>
+    <div style="font-size:34px;margin:10px 0" id="qResSt"></div>
+    <button class="pbtn" style="margin-top:14px" onclick="initQuiz()">🔄 पुन्हा खेळा</button>
+  </div>
+</div>
+</div>
+
+<!-- CELEBRATE -->
+<div class="cel-ov" id="celOv"><div class="cel-bub" id="celBub"></div></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const CREATURES = {
+  human:    { em:'🧑', organ:'👃', name:'माणूस',     organName:'नाक', color:'#c44dff' },
+  tree:     { em:'🌳', organ:'🍃', name:'झाड',       organName:'पानातील रंध्रे', color:'#16a34a' },
+  bird:     { em:'🦅', organ:'🟡', name:'पक्षी',     organName:'नाकपुड्या', color:'#d97706' },
+  elephant: { em:'🐘', organ:'🌀', name:'हत्ती',     organName:'सोंड', color:'#7c3aed' },
+  bee:      { em:'🐝', organ:'🔵', name:'मधमाशी',   organName:'श्वासनलिका', color:'#ca8a04' },
+  fish:     { em:'🐟', organ:'🫧', name:'मासा',      organName:'कल्ले', color:'#0284c7' },
+  frog:     { em:'🐸', organ:'🩹', name:'बेडूक',     organName:'त्वचा + फुप्फुसे', color:'#16a34a' },
+};
+
+// inject leafSway keyframe dynamically
+(()=>{
+  const s=document.createElement('style');
+  s.textContent='@keyframes leafSway{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}';
+  document.head.appendChild(s);
+})();
+
+const QUIZ_QS = [
+  { txt:'माणूस कशाने श्वास घेतो?',
+    em:'🧑', correct:'👃',
+    opts:[{e:'👃',l:'नाक'},{e:'🍃',l:'पान'},{e:'🫧',l:'कल्ले'},{e:'🌀',l:'सोंड'}] },
+  { txt:'झाड कशाने श्वास घेते?',
+    em:'🌳', correct:'🍃',
+    opts:[{e:'👃',l:'नाक'},{e:'🍃',l:'पान'},{e:'🫧',l:'कल्ले'},{e:'🔵',l:'श्वासनलिका'}] },
+  { txt:'हत्ती कशाने श्वास घेतो?',
+    em:'🐘', correct:'🌀',
+    opts:[{e:'🌀',l:'सोंड'},{e:'👃',l:'नाक'},{e:'🫧',l:'कल्ले'},{e:'🍃',l:'पान'}] },
+  { txt:'मासा कशाने श्वास घेतो?',
+    em:'🐟', correct:'🫧',
+    opts:[{e:'👃',l:'नाक'},{e:'🍃',l:'पान'},{e:'🫧',l:'कल्ले'},{e:'🔵',l:'श्वासनलिका'}] },
+  { txt:'मधमाशी कशाने श्वास घेते?',
+    em:'🐝', correct:'🔵',
+    opts:[{e:'👃',l:'नाक'},{e:'🔵',l:'श्वासनलिका'},{e:'🌀',l:'सोंड'},{e:'🫧',l:'कल्ले'}] },
+  { txt:'पक्षी कशाने श्वास घेतो?',
+    em:'🦅', correct:'🟡',
+    opts:[{e:'🫧',l:'कल्ले'},{e:'🟡',l:'नाकपुड्या'},{e:'🍃',l:'पान'},{e:'🌀',l:'सोंड'}] },
+  { txt:'पाण्यात राहणारा प्राणी कशाने श्वास घेतो?',
+    em:'🐠', correct:'🫧',
+    opts:[{e:'👃',l:'नाक'},{e:'🍃',l:'पान'},{e:'🫧',l:'कल्ले'},{e:'🌀',l:'सोंड'}] },
+  { txt:'सोंड हा कोणाचा श्वसनाचा अवयव आहे?',
+    em:'🌀', correct:'🐘',
+    opts:[{e:'🐘',l:'हत्ती'},{e:'🦅',l:'पक्षी'},{e:'🐝',l:'मधमाशी'},{e:'🐟',l:'मासा'}] },
+  { txt:'रंध्रे (Stomata) कुठे असतात?',
+    em:'🌿', correct:'🍃',
+    opts:[{e:'🍃',l:'पानात'},{e:'🌰',l:'बियात'},{e:'🌱',l:'मुळात'},{e:'🌻',l:'फुलात'}] },
+  { txt:'माणसाचे फुप्फुस कोणते?',
+    em:'👤', correct:'🫁',
+    opts:[{e:'🫁',l:'फुप्फुसे'},{e:'❤️',l:'हृदय'},{e:'🧠',l:'मेंदू'},{e:'🦷',l:'दात'}] },
+  { txt:'बेडूक कशाने श्वास घेतो?',
+    em:'🐸', correct:'🩹',
+    opts:[{e:'🩹',l:'त्वचा+फुप्फुसे'},{e:'🫧',l:'कल्ले'},{e:'👃',l:'फक्त नाक'},{e:'🌀',l:'सोंड'}] },
+  { txt:'पाण्यात राहणारा बेडूक कशाने श्वास घेतो?',
+    em:'💧', correct:'🩹',
+    opts:[{e:'🩹',l:'त्वचेतून'},{e:'🫧',l:'कल्ल्यांनी'},{e:'👃',l:'नाकाने'},{e:'🌬️',l:'तोंडाने'}] },
+];
+
+const CELEB_MSGS = ['शाब्बास! 🎉','अप्रतिम! ✨','बरोबर! 🌟','वाह! 🎊','एकदम बरोबर! 💫'];
+
+// ============================================================
+// SCORE
+// ============================================================
+let totalScore=0, breathCount=0;
+function addScore(n){
+  totalScore+=n;
+  document.getElementById('totalScore').textContent=totalScore;
+  const lv=document.getElementById('levelTxt');
+  lv.textContent=totalScore<30?'सुरुवात':totalScore<80?'चांगले':totalScore<160?'उत्तम':'तज्ञ 🏆';
+}
+function addBreath(){
+  breathCount++;
+  document.getElementById('breathCount').textContent=breathCount;
+}
+
+// ============================================================
+// TABS
+// ============================================================
+const CREATURE_KEYS = ['human','tree','bird','elephant','bee','fish','frog'];
+let activeCreatureAnim = null;
+
+function showTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+
+  // Stop previous animation
+  if(activeCreatureAnim){ clearInterval(activeCreatureAnim); activeCreatureAnim=null; }
+
+  if(CREATURE_KEYS.includes(name)) startCreatureAnim(name);
+  if(name==='quiz') initQuiz();
+  if(name==='exercise') resetExercise();
+}
+
+// ============================================================
+// PARTICLE CANVAS
+// ============================================================
+const canvases = {};
+const ctxs    = {};
+const particles = {};
+let animFrames  = {};
+
+function initCanvas(key){
+  const cv = document.getElementById('cv-'+key);
+  if(!cv) return;
+  const wrap = cv.parentElement;
+  cv.width  = wrap.offsetWidth  || 400;
+  cv.height = wrap.offsetHeight || 280;
+  canvases[key] = cv;
+  ctxs[key]     = cv.getContext('2d');
+  particles[key] = [];
+}
+
+// spawn one particle
+function spawnParticle(key, phase){
+  const cv = canvases[key]; if(!cv) return;
+  const configs = {
+    human:    { inhale:{em:'🌬️',dir:-1}, exhale:{em:'💨',dir:1} },
+    tree:     { inhale:{em:'☁️', dir:-1}, exhale:{em:'✨',dir:1} },
+    bird:     { inhale:{em:'💨',dir:-1}, exhale:{em:'🌬️',dir:1} },
+    elephant: { inhale:{em:'💧',dir:-1}, exhale:{em:'🌊',dir:1} },
+    bee:      { inhale:{em:'🌸',dir:-1}, exhale:{em:'💨',dir:1} },
+    fish:     { inhale:{em:'🫧',dir:-1}, exhale:{em:'🫧',dir:1} },
+    frog:     { inhale:{em:'💧',dir:-1}, exhale:{em:'🌿',dir:1} },
+  };
+  const cfg = configs[key]?.[phase]; if(!cfg) return;
+  const cx = cv.width/2, cy = cv.height/2;
+  particles[key].push({
+    x: cx + (Math.random()-0.5)*80,
+    y: cy + (Math.random()-0.5)*40,
+    vx: cfg.dir * (1.5 + Math.random()*1.2),
+    vy: (Math.random()-0.5)*0.8,
+    life: 1.0,
+    decay: 0.018 + Math.random()*0.012,
+    em: cfg.em,
+    size: 18 + Math.floor(Math.random()*10),
+  });
+}
+
+function drawParticles(key){
+  const ctx=ctxs[key]; const cv=canvases[key]; if(!ctx||!cv) return;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  particles[key].forEach(p=>{
+    ctx.globalAlpha = p.life * 0.9;
+    ctx.font = p.size+'px serif';
+    ctx.fillText(p.em, p.x, p.y);
+    p.x += p.vx; p.y += p.vy;
+    p.life -= p.decay;
+  });
+  ctx.globalAlpha = 1;
+  particles[key] = particles[key].filter(p=>p.life>0);
+}
+
+// ============================================================
+// CREATURE BREATHING ANIMATION
+// ============================================================
+function startCreatureAnim(key){
+  initCanvas(key);
+  const CYCLE = 3800; // total breath cycle ms
+  const INHALE = 1800;
+  let phase = 'inhale';
+  let elapsed = 0;
+  const STEP = 40;
+
+  const emEl  = document.getElementById('em-'+key);
+  const lblEl = document.getElementById('lbl-'+key);
+
+  const LABELS = {
+    inhale: { human:'👃 आत घेतो...', tree:'🍃 CO₂ आत...', bird:'🟡 आत घेतो...', elephant:'🌀 सोंडेत...', bee:'🔵 आत घेतो...', fish:'💧 पाणी आत...', frog:'💧 त्वचेतून...' },
+    exhale: { human:'💨 बाहेर सोडतो...', tree:'✨ O₂ बाहेर!', bird:'💨 बाहेर...', elephant:'🌬️ सोंडेतून...', bee:'💨 बाहेर...', fish:'🫧 बाहेर...', frog:'🌿 बाहेर सोडतो...' },
+  };
+  const SCALES = {
+    inhale:{ human:1.14, tree:1.08, bird:1.12, elephant:1.10, bee:1.16, fish:1.10, frog:1.18 },
+    exhale:{ human:0.88, tree:0.93, bird:0.90, elephant:0.92, bee:0.86, fish:0.91, frog:0.84 },
+  };
+
+  if(animFrames[key]) cancelAnimationFrame(animFrames[key]);
+
+  let last = performance.now();
+  function tick(now){
+    const dt = now - last; last = now;
+    elapsed += dt;
+
+    const t = elapsed % CYCLE;
+    const newPhase = t < INHALE ? 'inhale' : 'exhale';
+    if(newPhase !== phase){
+      phase = newPhase;
+      if(phase==='inhale') addBreath(); // count full cycle
+    }
+
+    // Scale creature
+    const progress = t < INHALE ? t/INHALE : (t-INHALE)/(CYCLE-INHALE);
+    const targetScale = SCALES[phase][key];
+    const baseScale = phase==='inhale' ? SCALES.exhale[key] : SCALES.inhale[key];
+    const curScale = baseScale + (targetScale - baseScale) * Math.sin(progress * Math.PI);
+    if(emEl) emEl.style.transform = `scale(${curScale})`;
+    if(lblEl) lblEl.textContent = LABELS[phase][key];
+
+    // Spawn particles
+    if(Math.random() < 0.35) spawnParticle(key, phase);
+    drawParticles(key);
+
+    animFrames[key] = requestAnimationFrame(tick);
+  }
+  animFrames[key] = requestAnimationFrame(tick);
+}
+
+// ============================================================
+// BREATHING EXERCISE  (fixed — reliable setTimeout recursion)
+// ============================================================
+let exRunning=false, exTimeout=null, exTotalCycles=0, exPoints=0, exPhaseIdx=0, exSecLeft=0;
+
+const EX_PHASES = [
+  { lbl:'श्वास आत घ्या 👃', nose:'👃', sec:4, cls:'inhale',
+    instr:'नाकाने हळू हळू श्वास आत घ्या 🌬️' },
+  { lbl:'थांबा! 🤐',         nose:'🤐', sec:3, cls:'hold',
+    instr:'श्वास आतच धरा... स्थिर राहा! 🧘' },
+  { lbl:'हळू सोडा 😮‍💨',     nose:'😮‍💨', sec:5, cls:'exhale',
+    instr:'हळू हळू श्वास बाहेर सोडा 💨' },
+  { lbl:'आराम 😌',           nose:'🌸', sec:1, cls:'',
+    instr:'वा! एक श्वास पूर्ण झाला! ⭐' },
+];
+
+function resetExercise(){
+  exRunning=false;
+  if(exTimeout){ clearTimeout(exTimeout); exTimeout=null; }
+  const c=document.getElementById('exCircle');
+  c.className='ex-circle';
+  document.getElementById('exLbl').textContent='तयार? 🤗';
+  document.getElementById('exCount').textContent='👃';
+  document.getElementById('exNose').textContent='▶️';
+  document.getElementById('exInstruction').textContent='खाली दिलेल्या बटणावर क्लिक करा आणि श्वास घेण्याचा सराव करा!';
+  document.getElementById('exStartBtn').style.display='';
+  document.getElementById('exStopBtn').style.display='none';
+}
+
+function startExercise(){
+  exRunning=true; exPhaseIdx=0; exTotalCycles=0; exPoints=0;
+  document.getElementById('exCycles').textContent=0;
+  document.getElementById('exPoints').textContent=0;
+  document.getElementById('exStartBtn').style.display='none';
+  document.getElementById('exStopBtn').style.display='';
+  runPhase();
+}
+
+function stopExercise(){
+  exRunning=false;
+  if(exTimeout){ clearTimeout(exTimeout); exTimeout=null; }
+  document.getElementById('exStartBtn').style.display='';
+  document.getElementById('exStopBtn').style.display='none';
+  document.getElementById('exCircle').className='ex-circle';
+  document.getElementById('exLbl').textContent='थांबलात 🛑';
+  document.getElementById('exCount').textContent='👍';
+  document.getElementById('exNose').textContent='';
+  document.getElementById('exInstruction').textContent='छान केलात! पुन्हा सुरू करायला ▶️ दाबा.';
+}
+
+function runPhase(){
+  if(!exRunning) return;
+  const ph=EX_PHASES[exPhaseIdx];
+  document.getElementById('exCircle').className='ex-circle'+(ph.cls?' '+ph.cls:'');
+  document.getElementById('exLbl').textContent=ph.lbl;
+  document.getElementById('exNose').textContent=ph.nose;
+  document.getElementById('exInstruction').textContent=ph.instr;
+  exSecLeft=ph.sec;
+  document.getElementById('exCount').textContent=exSecLeft;
+  tickOneSec();
+}
+
+function tickOneSec(){
+  if(!exRunning) return;
+  exTimeout=setTimeout(()=>{
+    if(!exRunning) return;
+    exSecLeft--;
+    if(exSecLeft>0){
+      document.getElementById('exCount').textContent=exSecLeft;
+      tickOneSec();
+    } else {
+      document.getElementById('exCount').textContent='✓';
+      exPhaseIdx=(exPhaseIdx+1)%EX_PHASES.length;
+      if(exPhaseIdx===0){
+        exTotalCycles++; exPoints+=15; addScore(15);
+        document.getElementById('exCycles').textContent=exTotalCycles;
+        document.getElementById('exPoints').textContent=exPoints;
+        launchConfetti();
+      }
+      setTimeout(runPhase,400);
+    }
+  },1000);
+}
+
+
+// ============================================================
+// QUIZ
+// ============================================================
+let qQs=[], qCur=0, qSc=0;
+
+function initQuiz(){
+  document.getElementById('qResult').classList.remove('show');
+  document.getElementById('qMain').style.display='';
+  document.getElementById('qFB').className='qfb';
+  document.getElementById('qFB').textContent='';
+  qQs = [...QUIZ_QS].sort(()=>Math.random()-.5).slice(0,8);
+  qCur=0; qSc=0;
+  buildQProg(); showQQ();
+}
+
+function buildQProg(){
+  const p=document.getElementById('qProg'); p.innerHTML='';
+  qQs.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='qdot'+(i===0?' cur':'');
+    d.id='qd-'+i; p.appendChild(d);
+  });
+}
+
+function showQQ(){
+  const q=qQs[qCur];
+  document.getElementById('qTxt').textContent=q.txt;
+  document.getElementById('qEm').textContent=q.em;
+  document.getElementById('qFB').className='qfb';
+  document.getElementById('qFB').textContent='';
+  document.querySelectorAll('.qdot').forEach((d,i)=>{
+    d.className='qdot'+(i<qCur?' done':i===qCur?' cur':'');
+  });
+  const opts=document.getElementById('qOpts'); opts.innerHTML='';
+  q.opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='qopt';
+    btn.innerHTML=`${o.e}<span class="qopt-label">${o.l}</span>`;
+    btn.onclick=()=>checkQ(btn,o.e,q.correct);
+    opts.appendChild(btn);
+  });
+}
+
+function checkQ(btn,sel,cor){
+  const fb=document.getElementById('qFB');
+  if(sel===cor){
+    // CORRECT — highlight, auto-advance after delay
+    document.querySelectorAll('.qopt').forEach(b=>{ b.disabled=true; });
+    btn.classList.add('correct');
+    fb.className='qfb qfb-ok';
+    fb.textContent=CELEB_MSGS[Math.floor(Math.random()*CELEB_MSGS.length)]+' ⭐';
+    qSc++; addScore(10); launchConfetti();
+    const dot=document.getElementById('qd-'+qCur);
+    if(dot) dot.className='qdot done';
+    setTimeout(()=>{
+      qCur++;
+      if(qCur<qQs.length){ showQQ(); }
+      else { showQResult(); }
+    },1400);
+  } else {
+    // WRONG — shake, show message, let child try again (don't disable all, don't advance)
+    btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
+    setTimeout(()=>btn.classList.remove('wrong'),500);
+    fb.className='qfb qfb-err';
+    fb.textContent='❌ चुकले! पुन्हा प्रयत्न कर 💪';
+  }
+}
+
+function showQResult(){
+  document.getElementById('qMain').style.display='none';
+  document.getElementById('qResult').classList.add('show');
+  const p=qSc/qQs.length;
+  document.getElementById('qResEm').textContent=p===1?'🏆':p>=.75?'😊':p>=.5?'🙂':'💪';
+  document.getElementById('qResSc').textContent=qSc+' / '+qQs.length;
+  document.getElementById('qResSt').textContent=p===1?'⭐⭐⭐⭐⭐':p>=.75?'⭐⭐⭐':p>=.5?'⭐⭐':'⭐';
+  if(p>=.75){ celebrate('शाब्बास! 🏆'); launchConfetti(); }
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function launchConfetti(){
+  const cols=['#43b0f1','#f7c948','#43e97b','#f5576c','#a29bfe','#fd79a8'];
+  for(let i=0;i<40;i++) setTimeout(()=>{
+    const c=document.createElement('div');
+    c.className='cfp';
+    c.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${cols[~~(Math.random()*cols.length)]};transform:rotate(${Math.random()*360}deg);animation-duration:${1+Math.random()*2}s`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  },i*35);
+}
+function celebrate(msg){
+  document.getElementById('celBub').textContent=msg;
+  document.getElementById('celOv').classList.add('show');
+  launchConfetti();
+  setTimeout(()=>document.getElementById('celOv').classList.remove('show'),2000);
+}
+
+// ============================================================
+// START DEFAULT
+// ============================================================
+startCreatureAnim('human');
+
+// Resize canvases on window resize
+window.addEventListener('resize',()=>{
+  CREATURE_KEYS.forEach(k=>{
+    const cv=document.getElementById('cv-'+k); if(!cv) return;
+    const wrap=cv.parentElement;
+    cv.width=wrap.offsetWidth; cv.height=wrap.offsetHeight;
+  });
+});
+</script>
+</body>
+</html>
